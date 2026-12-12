@@ -1,400 +1,275 @@
-/* ==========================================================================
-   Editorial redesign layer — "one magazine, not two interfaces"
-   Loaded AFTER stylesheet.css. Every rule is scoped to body.is-redesign,
-   so removing that class (or this one link) reverts the previous design.
-   ========================================================================== */
-
-body.is-redesign {
-  /* Cobalt -> ink blue: same identity, lower saturation, calmer on warm paper */
-  --accent: #2b4a9e;
-  --accent-ink: #1d346f;
-  --accent-soft: #eff2f9;
-  --accent-line: #d7deef;
-
-  /* Replace the cool radial glow at the top right with a barely-there warm one */
-  background-image: radial-gradient(900px 520px at 84% -8%, rgba(138, 90, 18, 0.045), transparent 65%);
+/* A common margin for the portrait and paper figures. */
+.shell {
+  width: min(1060px, 90%);
+  margin-inline: auto;
+  --margin: 27%;
+  --gap: clamp(36px, 5vw, 80px);
 }
 
-/* --------------------------------------------------------------------------
-   1. Restraint on blue: body copy links go back to ink.
-      Blue is reserved for the primary action and genuine emphasis.
-   -------------------------------------------------------------------------- */
-body.is-redesign .hero-lead a,
-body.is-redesign .section-lead a,
-body.is-redesign .info-meta a {
-  color: var(--ink);
-  text-decoration-color: var(--line-strong);
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 120;
+  background: var(--bg);
+}
+.nav-inner, .nav-links, .nav-cv, .btn, .pub-link {
+  display: flex;
+  align-items: center;
+}
+.nav-inner {
+  justify-content: space-between;
+  height: 72px;
+  border-bottom: 1px solid var(--ink);
+  font-size: 14px;
+  font-weight: 550;
+}
+.nav-links { gap: clamp(20px, 3vw, 42px); height: 100%; }
+.nav-links a {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  color: var(--ink-soft);
+}
+.nav-links a.is-active, .nav-links a:hover, .nav-cv:hover, .btn:hover {
+  color: var(--accent);
+}
+.nav-links a.is-active { box-shadow: 0 2px var(--accent); }
+.nav-cv { gap: 5px; font-weight: 650; }
+.nav-toggle, .nav-toggle .icon-close,
+.nav-toggle[aria-expanded="true"] .icon-menu { display: none; }
+.nav-toggle[aria-expanded="true"] .icon-close { display: block; }
+
+/* Profile */
+.hero, .pub {
+  display: grid;
+  grid-template-columns: var(--margin) minmax(0, 1fr);
+  column-gap: var(--gap);
+}
+.hero {
+  align-items: center;
+  padding-block: clamp(44px, 4.5vw, 72px);
+}
+.hero-figure {
+  grid-area: 1 / 1;
+  margin: 0;
+  padding: 5px;
+  border: 1px solid var(--line-strong);
+}
+.hero-figure img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 54%;
+  filter: saturate(.55);
+}
+.hero-title, .section-head h2, .pub-title, .info-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.hero-title {
+  font-size: clamp(60px, 6.3vw, 88px);
+  font-weight: 450;
+  letter-spacing: -0.035em;
+  word-spacing: .03em;
+  line-height: 1;
+  margin: -0.1em 0 0.26em;
+}
+.hero-lead {
+  margin: 0 0 14px;
+  color: var(--ink-soft);
+  font: 400 clamp(17px, 1.4vw, 19px)/1.6 var(--font-serif);
+  text-wrap: pretty;
+}
+.hero-lead a, .info-meta a {
+  color: var(--accent);
+  font-weight: 500;
+  text-underline-offset: 3px;
   text-decoration-thickness: 1px;
 }
-
-body.is-redesign .hero-lead a:hover,
-body.is-redesign .section-lead a:hover,
-body.is-redesign .info-meta a:hover {
-  color: var(--accent);
-  text-decoration-color: var(--accent);
+.hero-lead a:hover, .info-meta a:hover { color: var(--accent-ink); text-decoration-line: underline; }
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(16px, 2.2vw, 32px);
+  margin: 22px 0 -8px;
 }
-
-body.is-redesign .section-kicker::before {
-  background: var(--ink-soft);
-  opacity: 0.55;
-}
-
-body.is-redesign .focus-list li::before {
-  background: var(--warm);
-  opacity: 0.5;
-}
-
-/* Venue chips become warm ink-on-paper instead of scattered blue rectangles */
-body.is-redesign .venue {
-  border-color: var(--warm-line);
-  background: var(--warm-soft);
-  color: var(--warm);
-}
-
-/* The one filled button is ink on paper; blue is kept for links and figures */
-body.is-redesign .btn-primary {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: #fbf9f3;
-  box-shadow: 0 10px 22px -18px rgba(18, 20, 26, 0.85);
-}
-
-body.is-redesign .btn-primary:hover {
-  background: var(--ink-soft);
-  border-color: var(--ink-soft);
-  color: #fff;
-  box-shadow: 0 14px 26px -18px rgba(18, 20, 26, 0.9);
-}
-
-body.is-redesign .btn-outline:hover {
-  background: var(--surface-2);
-  border-color: var(--ink);
+.btn {
+  min-height: 40px;
+  gap: 8px;
   color: var(--ink);
-}
-
-/* Inside the Scholar button the count is a quiet number, not a chip */
-body.is-redesign .citation-badge {
-  min-width: 0;
-  height: auto;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  color: var(--muted);
-  font-weight: 500;
-}
-
-body.is-redesign .citation-badge::before {
-  content: "·";
-  margin-right: 7px;
-  color: var(--line-strong);
-}
-
-/* "Recent milestones" adds nothing next to the numbered section head */
-body.is-redesign #news .section-note { display: none; }
-
-/* --------------------------------------------------------------------------
-   2. Portrait: warm the cold glacier image, and treat it as a printed plate
-      rather than a floating app card.
-   -------------------------------------------------------------------------- */
-body.is-redesign .hero-figure { max-width: clamp(220px, 27vw, 312px); }
-
-body.is-redesign .portrait-frame {
-  border: 1px solid var(--line-strong);
-  border-radius: 18px;
-  box-shadow: none;
-}
-
-body.is-redesign .portrait-frame img {
-  filter: saturate(0.8) sepia(0.07) contrast(0.97);
-}
-
-body.is-redesign .portrait-frame::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(180deg, rgba(248, 247, 243, 0.10), rgba(138, 90, 18, 0.10));
-}
-
-body.is-redesign .hero-figure:hover .portrait-frame img { transform: scale(1.02); }
-
-/* --------------------------------------------------------------------------
-   3. Publications: from a wall of identical cards to an editorial index.
-      Narrow numbered column / text column / a small "Figure" control.
-      The <img> stays in the DOM (display:none) so the lightbox still works.
-   -------------------------------------------------------------------------- */
-body.is-redesign .pub-list {
-  gap: 0;
-  border-top: 1px solid var(--line-strong);
-  counter-reset: pub;
-}
-
-body.is-redesign .pub {
-  counter-increment: pub;
-  display: grid;
-  grid-template-columns: 56px minmax(0, 1fr) auto;
-  grid-template-areas: "num body fig";
-  gap: 0 24px;
-  align-items: start;
-  padding: 26px 4px 25px;
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  transition: background 0.18s ease;
-}
-
-body.is-redesign .pub:hover {
-  border-color: var(--line);
-  /* Warm sand instead of a white flash: reads as a marked row on paper */
-  background: var(--surface-2);
-  box-shadow: none;
-}
-
-/* The old featured blue bar becomes the item's index number */
-body.is-redesign .pub::before,
-body.is-redesign .pub.is-featured::before {
-  content: counter(pub, decimal-leading-zero);
-  position: static;
-  inset: auto;
-  width: auto;
-  height: auto;
-  border-radius: 0;
-  background: none;
-  grid-area: num;
-  padding-top: 1px;
-  color: var(--muted);
-  font-family: var(--font-serif);
-  font-size: 23px;
-  font-weight: 400;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  opacity: 0.62;
-}
-
-body.is-redesign .pub-body {
-  grid-area: body;
-  gap: 6px;
-}
-
-/* Venue closes the citation block as a caption line, not a UI chip:
-   no outline, no fill — just letterspaced type under the author list. */
-body.is-redesign .pub-meta {
-  align-items: baseline;
-  gap: 0;
-  margin: 3px 0 0;
-}
-
-body.is-redesign .badge-venue {
-  border: 0;
-  background: none;
-  padding: 0;
-  color: var(--ink-soft);
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-}
-
-body.is-redesign .badge-status {
-  border: 0;
-  background: none;
-  padding: 0;
-  margin-left: 9px;
-  color: var(--muted);
-  font-size: 10.5px;
-  font-weight: 500;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-}
-
-body.is-redesign .badge-status::before {
-  content: "·";
-  margin-right: 9px;
-  color: var(--line-strong);
-}
-
-body.is-redesign .badge-status--award {
-  color: var(--warm);
+  font-size: 14px;
   font-weight: 600;
 }
-
-body.is-redesign .pub-title {
-  font-size: 21px;
-  line-height: 1.3;
-  letter-spacing: -0.015em;
-}
-
-/* These one-liners paraphrase the title; in an index they are pure density */
-body.is-redesign .pub-summary { display: none; }
-
-body.is-redesign .pub-links {
-  margin-top: 5px;
-  padding-top: 0;
-  gap: 14px;
-}
-
-body.is-redesign .pub-link {
-  height: auto;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: var(--accent);
-  font-size: 12px;
-  text-decoration: underline;
-  text-decoration-color: var(--accent-line);
-  text-underline-offset: 3px;
-}
-
-body.is-redesign .pub-link:hover {
-  background: transparent;
-  border-color: transparent;
-  color: var(--accent-ink);
-  text-decoration-color: var(--accent);
-}
-
-/* The oversized, unreadable thumbnail becomes a quiet text control */
-body.is-redesign .pub-media {
-  grid-area: fig;
-  align-self: start;
-  width: auto;
-  height: 28px;
-  margin-top: 2px;
-  padding: 0 12px;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  background: transparent;
-  cursor: zoom-in;
-}
-
-body.is-redesign .pub-media img { display: none; }
-
-body.is-redesign .pub-media::after {
-  content: "Figure \2197";
-  color: var(--muted);
-  font-family: var(--font-sans);
+.btn .icon { width: 18px; height: 18px; color: var(--accent); }
+.citation-badge {
   font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
+  color: var(--muted);
+  font-weight: 500;
+  align-self: flex-start;
+  margin: 6px 0 0 -3px;
 }
 
-body.is-redesign .pub-media:hover {
-  border-color: var(--accent);
-  box-shadow: none;
-}
-
-body.is-redesign .pub-media:hover::after { color: var(--accent-ink); }
-
-/* The hover language is shared: warm sand, never a white flash */
-body.is-redesign .news-item:hover { background: var(--surface-2); }
-
-/* --------------------------------------------------------------------------
-   4. Education / Experience: finish what the redesign started.
-      These were still white rounded cards while News, Awards and
-      Publications had become ruled index rows.
-   -------------------------------------------------------------------------- */
-body.is-redesign .info-grid {
-  gap: 0;
+/* Section headings and dated entries */
+.section {
   border-top: 1px solid var(--line-strong);
+  padding-block: 32px;
 }
-
-body.is-redesign .info-card {
-  align-items: flex-start;
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin-bottom: 20px;
+}
+.section-head h2 { font-size: clamp(27px, 2.4vw, 32px); }
+.news-list, .award-list { margin: 0; padding: 0; list-style: none; }
+.news-item, .award-list li {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
   gap: 18px;
-  padding: 24px 28px 24px 0;
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  transition: background 0.18s ease;
+  align-items: baseline;
 }
-
-body.is-redesign .info-card:hover {
-  border-color: var(--line);
-  background: var(--surface-2);
-  box-shadow: none;
-}
-
-/* A single hairline between the two columns, like a printed spread */
-body.is-redesign .info-card:nth-child(even) {
-  border-left: 1px solid var(--line);
-  padding-left: 28px;
-}
-
-/* Logos sit directly on the paper instead of inside a grey app tile */
-body.is-redesign .logo-tile {
-  flex: 0 0 44px;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-}
-
-body.is-redesign .info-title {
-  font-size: 16px;
-  line-height: 1.4;
-}
-
-body.is-redesign .meta-chip {
-  border-color: var(--line-strong);
-  border-radius: 4px;
-  background: transparent;
+.news-item + .news-item, .award-list li + li { margin-top: 10px; }
+.news-date, .award-date, .info-date, .badge {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
   color: var(--muted);
 }
+.news-text, .award-text {
+  margin: 0;
+  color: var(--ink-soft);
+  font: 400 17px/1.5 var(--font-serif);
+}
+.venue { white-space: nowrap; font-weight: 620; color: var(--ink); }
 
-/* --------------------------------------------------------------------------
-   5. Keep the editorial index intact on small screens
-   -------------------------------------------------------------------------- */
-@media (max-width: 760px) {
-  body.is-redesign .pub {
-    grid-template-columns: 40px minmax(0, 1fr);
-    grid-template-areas:
-      "num body"
-      ".   fig";
-    gap: 12px;
-    padding: 20px 2px;
+/* Publications */
+#publications { padding-bottom: 0; }
+#publications .section-head { margin-bottom: 12px; }
+.section-lead { margin: 0; font-size: 14px; }
+.section-lead a:hover, .pub-link:hover, .pub-title a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.pub-legend, .section-note { margin: 0; font-size: 13px; color: var(--muted); }
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 24px;
+  margin-top: 10px;
+}
+.filter {
+  padding-block: 7px;
+  margin-bottom: -1px;
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+}
+.filter:hover, .filter[aria-pressed="true"] { color: var(--accent); }
+.filter[aria-pressed="true"] { border-bottom-color: currentColor; }
+.filter-count { font-size: 11px; vertical-align: super; margin-left: 4px; }
+@media (min-width: 761px) {
+  #publications {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    column-gap: 16px;
   }
+  #publications .section-head, .pub-legend, .pub-list { grid-column: 1 / -1; }
+}
+.pub { align-items: center; border-top: 1px solid var(--line); padding: 32px 0; }
+.pub-media {
+  padding: 6px;
+  background: white;
+  border: 1px solid var(--line);
+  cursor: zoom-in;
+  transition: border-color .2s;
+}
+.pub-media:hover { border-color: var(--accent); }
+.pub-media img { width: 100%; }
+.pub-body { display: flex; flex-direction: column; gap: 10px; }
+.pub-meta { order: -1; display: flex; flex-wrap: wrap; gap: 12px; }
+.is-featured .badge-venue, .badge-status--award { color: var(--accent); font-weight: 750; }
+.badge-status { border-left: 1px solid var(--line-strong); padding-left: 12px; }
+.pub-title { font-size: clamp(21px, 1.9vw, 25px); line-height: 1.2; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.pub-title a { color: inherit; }
+.pub-title a:hover { color: var(--accent); text-decoration-thickness: 1px; }
+.pub-authors { margin: 0; font-size: 14px; color: var(--muted); }
+.pub-authors strong { color: var(--ink); font-weight: 650; }
+.pub-summary { display: none; }
+.pub-link { gap: 3px; width: fit-content; font-size: 13px; font-weight: 650; }
 
-  body.is-redesign .pub::before,
-  body.is-redesign .pub.is-featured::before { font-size: 19px; }
+/* Academic record */
+.info-grid { display: grid; gap: 24px; }
+.info-card { display: flex; gap: 22px; }
+.logo-tile { flex: none; width: 54px; }
+.logo-tile img { width: 100%; height: 54px; object-fit: contain; mix-blend-mode: multiply; }
+.info-title { font-size: 22px; line-height: 1.2; letter-spacing: -.015em; }
+.info-meta { margin: 6px 0; font-size: 15px; color: var(--ink-soft); }
+.meta-chip { color: var(--muted); padding-left: 6px; white-space: nowrap; }
+.info-date { margin: 0; letter-spacing: .03em; }
+.footer-bottom-inner { border-top: 1px solid var(--ink); padding-block: 22px; font-size: 13px; color: var(--muted); }
+.footer-bottom-inner p { margin: 0; }
 
-  body.is-redesign .pub-media {
-    grid-area: fig;
-    align-self: stretch;
-    justify-self: start;
-    margin-top: 0;
+@media (max-width: 900px) {
+  .nav-toggle { display: grid; align-items: center; width: 44px; height: 44px; }
+  .nav-toggle .icon { width: 22px; height: 22px; }
+  .nav-links {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: none;
+    height: auto;
+    background: var(--bg);
+    padding: 8px 5vw 16px;
+    border-bottom: 1px solid var(--line-strong);
   }
-
-  body.is-redesign .pub-title { font-size: 18px; }
-
-  /* One column: drop the divider and the column padding */
-  body.is-redesign .info-card,
-  body.is-redesign .info-card:nth-child(even) {
-    padding: 20px 2px;
-    border-left: 0;
-  }
-
-  body.is-redesign .logo-tile {
-    flex: 0 0 40px;
-    width: 40px;
-    height: 40px;
-    padding: 0;
-  }
-
-  body.is-redesign .info-title { font-size: 15.5px; }
+  .nav-links.is-open { display: block; max-height: calc(100dvh - 72px); overflow-y: auto; }
+  .nav-links a { height: 44px; }
+  .nav-links a.is-active { box-shadow: none; }
+  .filters { column-gap: 16px; }
 }
 
-@media (max-width: 480px) {
-  body.is-redesign .pub {
-    grid-template-columns: 32px minmax(0, 1fr);
-    gap: 10px;
+@media (max-width: 760px) {
+  html { scroll-padding-top: 56px; }
+  .nav-inner { height: 56px; }
+  .hero {
+    grid-template-columns: minmax(0, 1fr) 29%;
+    gap: 20px 12px;
+    padding: 28px 0 32px;
   }
-  body.is-redesign .pub-title { font-size: 16.5px; }
+  .hero-copy { display: contents; }
+  .hero-title { font-size: clamp(46px, 14vw, 68px); margin: 0; }
+  .hero-figure { grid-area: 1 / 2; padding: 3px; max-width: 138px; justify-self: end; }
+  .hero-figure img { aspect-ratio: 1; }
+  .hero-lead, .hero-actions { grid-column: 1 / -1; margin: 0; }
+  .hero-actions { justify-content: space-between; max-width: 380px; gap: 4px; }
+  .btn { font-size: 13px; gap: 5px; }
+  .btn .icon { width: 16px; height: 16px; }
+  .section, .pub { display: block; padding-block: 30px; }
+  .news-item, .award-list li { grid-template-columns: 72px 1fr; gap: 10px; }
+  .news-date, .award-date { font-size: 11px; letter-spacing: .02em; }
+  .news-text, .award-text { font-size: 16px; }
+  .section-note { margin-top: 14px; }
+  .pub-legend { margin: 8px 0 12px; }
+  .filter { font-size: 13px; }
+  .pub-list { margin-top: 12px; }
+  .pub-media { width: 100%; max-width: 420px; margin-bottom: 18px; }
+  .info-card { gap: 14px; }
+  .info-title { font-size: 20px; }
+  .logo-tile { width: 40px; }
+  .logo-tile img { height: 40px; }
+}
+
+
+@media (max-width: 450px) {
+  .filters { max-width: 280px; }
+  .news-item, .award-list li { grid-template-columns: 1fr; gap: 3px; }
+}
+
+@media (max-width: 360px) {
+  .btn .icon { display: none; }
 }

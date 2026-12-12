@@ -6,7 +6,7 @@
   <title>Bo Zhao · Academic Homepage</title>
   <meta name="description" content="Bo Zhao — M.S. student in Artificial Intelligence and Robotics at CUHK-Shenzhen, working on remote physiological sensing (rPPG), affective computing, and embodied AI.">
   <meta name="author" content="Bo Zhao">
-  <meta name="theme-color" content="#f8f7f3">
+  <meta name="theme-color" content="#fbfaf7">
   <link rel="canonical" href="https://alex036225.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://alex036225.github.io/">
@@ -20,22 +20,20 @@
   <meta name="twitter:description" content="M.S. student at CUHK-Shenzhen working on remote physiological sensing (rPPG), affective computing, and embodied AI.">
   <meta name="twitter:image" content="https://alex036225.github.io/images/profile/og-cover.jpg">
   <link rel="icon" type="image/png" sizes="128x128" href="images/icon/favicon-128.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" type="text/css" href="stylesheet.css">
-  <link rel="stylesheet" type="text/css" href="redesign.css?v=7">
+  <link rel="preload" href="fonts/source-serif-4-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" type="text/css" href="stylesheet.css?v=3">
+  <link rel="stylesheet" type="text/css" href="redesign.css?v=11">
 </head>
-<body class="is-redesign">
+<body>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="top-anchor" id="top" aria-hidden="true"></div>
 
   <header class="site-header">
     <div class="shell nav-inner">
-      <a class="brand" href="#top" aria-label="Bo Zhao — back to top">
-        <span class="brand-mark" aria-hidden="true">BZ</span>
-        <span class="brand-text">Bo Zhao</span>
-      </a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
 
       <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
         <a href="#about">About</a>
@@ -46,22 +44,16 @@
         <a href="#awards">Awards</a>
       </nav>
 
-      <div class="nav-actions">
-        <button class="nav-cv js-cv-open" type="button">CV</button>
-        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
-          <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-          <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-        </button>
-      </div>
+      <button class="nav-cv js-cv-open" type="button">CV <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 7l-10 10" /><path d="M8 7l9 0l0 9" /></svg></button>
     </div>
   </header>
 
-  <main id="main">
-    <section class="hero shell" id="about">
+  <main class="shell" id="main">
+    <section class="hero" id="about">
       <div class="hero-copy">
         <h1 class="hero-title">Bo Zhao</h1>
         <p class="hero-lead">
-          I am a second-year Master's student in Artificial Intelligence and Robotics at
+          I am a second-year master’s student in Artificial Intelligence and Robotics at
           <a href="https://www.cuhk.edu.cn/en" target="_blank" rel="noopener">The Chinese University of Hong Kong, Shenzhen</a>.
           Since December 2024, I have also been a visiting student at
           <a href="https://www.gbu.edu.cn/" target="_blank" rel="noopener">Great Bay University</a>,
@@ -71,50 +63,42 @@
           advised by Prof. <a href="https://kaiyangzhou.github.io/" target="_blank" rel="noopener">Kaiyang Zhou</a>.
         </p>
 
-        <p class="focus-label">Research interests</p>
-        <ul class="focus-list">
-          <li>rPPG</li>
-          <li>Affective Computing</li>
-          <li>Embodied AI</li>
-        </ul>
+        <p class="hero-lead">
+          I study <em>remote physiological sensing (rPPG)</em>,
+          <em>affective computing</em>, and <em>embodied AI</em>.
+        </p>
 
         <div class="hero-actions">
-          <button class="btn btn-primary js-email" type="button" title="Copy email address">
+          <button class="btn js-email" type="button" title="Copy email address">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
             <span>Copy email</span>
           </button>
-          <button class="btn btn-secondary js-cv-open" type="button">
+          <button class="btn js-cv-open" type="button">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h4"/></svg>
-            <span>View CV</span>
+            <span>CV</span>
           </button>
-          <a class="btn btn-outline" href="https://scholar.google.com/citations?user=yi9OsEQAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener">
+          <a class="btn" href="https://scholar.google.com/citations?user=yi9OsEQAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener">
             <svg class="icon icon-scholar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1.8 8.5 12 14l8.2-4.4V15h1.5V8.5L12 3Z"/><path d="M5.4 12.1v4.1c0 1.2 2.9 3.1 6.6 3.1s6.6-1.9 6.6-3.1v-4.1L12 15.7l-6.6-3.6Z"/></svg>
             <span>Google Scholar</span>
-            <span class="citation-badge">137</span>
+            <span class="citation-badge" title="154 citations">154<span class="sr-only"> citations</span></span>
           </a>
         </div>
       </div>
 
       <figure class="hero-figure">
-        <div class="portrait-frame">
-          <img src="images/profile/bo-zhao-portrait-new.webp" alt="Bo Zhao standing on a snow-covered glacier" width="640" height="981" fetchpriority="high" decoding="async">
-        </div>
+        <img src="images/profile/bo-zhao-portrait-new.webp" alt="Bo Zhao standing on a snow-covered glacier" width="640" height="981" fetchpriority="high" decoding="async">
       </figure>
     </section>
 
-    <section class="section shell" id="news">
+    <section class="section" id="news">
       <header class="section-head">
-        <div>
-          <p class="section-kicker">01 — News</p>
-          <h2>Latest updates</h2>
-        </div>
-        <p class="section-note">Recent milestones</p>
+        <h2>News</h2>
       </header>
 
       <ol class="news-list">
         <li class="news-item">
           <time class="news-date" datetime="2026-07">Jul 2026</time>
-          <p class="news-text">Two co-authored papers accepted by <span class="venue">ACM MM 2026</span></p>
+          <p class="news-text">Two co-authored papers accepted by <span class="venue">ACM MM 2026</span>.</p>
         </li>
         <li class="news-item">
           <time class="news-date" datetime="2026-06">Jun 2026</time>
@@ -122,33 +106,29 @@
         </li>
         <li class="news-item">
           <time class="news-date" datetime="2026-05">May 2026</time>
-          <p class="news-text">Two co-authored papers accepted by <span class="venue">ICML 2026</span></p>
+          <p class="news-text">Two co-authored papers accepted by <span class="venue">ICML 2026</span>.</p>
         </li>
         <li class="news-item">
           <time class="news-date" datetime="2026-04">Apr 2026</time>
-          <p class="news-text">One <span class="venue">CVPR 2026 Highlight</span> paper.</p>
+          <p class="news-text">One paper selected as a <span class="venue">CVPR 2026 Highlight</span>.</p>
         </li>
         <li class="news-item">
           <time class="news-date" datetime="2026-02">Feb 2026</time>
-          <p class="news-text">Two papers accepted by <span class="venue">CVPR 2026</span></p>
+          <p class="news-text">Two papers accepted by <span class="venue">CVPR 2026</span>.</p>
         </li>
         <li class="news-item">
           <time class="news-date" datetime="2026-01">Jan 2026</time>
-          <p class="news-text">One paper accepted by <span class="venue">ICLR 2026</span></p>
+          <p class="news-text">One paper accepted by <span class="venue">ICLR 2026</span>.</p>
         </li>
       </ol>
     </section>
 
-    <section class="section shell" id="publications">
+    <section class="section" id="publications">
       <header class="section-head">
-        <div>
-          <p class="section-kicker">02 — Research</p>
-          <h2>Selected publications</h2>
-        </div>
-        <p class="section-note" id="pub-note">8 selected papers</p>
+        <h2>Selected publications</h2>
+        <p class="section-lead">Full list on <a href="https://scholar.google.com/citations?user=yi9OsEQAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener">Google Scholar</a></p>
       </header>
 
-      <p class="section-lead">More publications are available on my <a href="https://scholar.google.com/citations?user=yi9OsEQAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener">Google Scholar</a>.</p>
       <p class="pub-legend"><span aria-hidden="true">*</span> Equal contribution. <span aria-hidden="true">†</span> Corresponding author. Leading papers are highlighted.</p>
 
       <div class="filters" id="tag-filter" role="group" aria-label="Filter publications by research area">
@@ -158,7 +138,7 @@
         <button class="filter" type="button" data-filter="affect" aria-pressed="false">Affective computing</button>
         <button class="filter" type="button" data-filter="agent" aria-pressed="false">Agents</button>
       </div>
-      <p class="sr-only" id="filter-status" aria-live="polite"></p>
+      <p class="section-note" id="pub-note" aria-live="polite">8 selected papers</p>
 
       <div class="pub-list" id="pub-list">
         <article class="pub is-featured" id="pub-phase-net" data-tags="rppg">
@@ -297,13 +277,9 @@
       </div>
     </section>
 
-    <section class="section shell" id="education">
+    <section class="section" id="education">
       <header class="section-head">
-        <div>
-          <p class="section-kicker">03 — Academic</p>
-          <h2>Education</h2>
-        </div>
-        <p class="section-note">2021 – 2027</p>
+        <h2>Education</h2>
       </header>
 
       <div class="info-grid">
@@ -331,13 +307,9 @@
       </div>
     </section>
 
-    <section class="section shell" id="experience">
+    <section class="section" id="experience">
       <header class="section-head">
-        <div>
-          <p class="section-kicker">04 — Experience</p>
-          <h2>Intern</h2>
-        </div>
-        <p class="section-note">2024 – present</p>
+        <h2>Experience</h2>
       </header>
 
       <div class="info-grid">
@@ -365,13 +337,9 @@
       </div>
     </section>
 
-    <section class="section shell" id="awards">
+    <section class="section" id="awards">
       <header class="section-head">
-        <div>
-          <p class="section-kicker">05 — Recognition</p>
-          <h2>Awards &amp; honors</h2>
-        </div>
-        <p class="section-note">Selected honors</p>
+        <h2>Awards &amp; honors</h2>
       </header>
 
       <ul class="award-list">
@@ -533,7 +501,6 @@
       /* Publication filters */
       const filterGroup = document.getElementById('tag-filter');
       const publications = Array.from(document.querySelectorAll('#pub-list .pub'));
-      const filterStatus = document.getElementById('filter-status');
       const pubNote = document.getElementById('pub-note');
 
       function updateCounts() {
@@ -556,7 +523,6 @@
           pub.hidden = !match;
           if (match) visible += 1;
         });
-        filterStatus.textContent = 'Showing ' + visible + ' publication' + (visible === 1 ? '' : 's') + '.';
         pubNote.textContent = key === 'all'
           ? publications.length + ' selected papers'
           : visible + ' of ' + publications.length + ' papers';
@@ -589,7 +555,7 @@
         link.addEventListener('click', function () { setMenu(false); });
       });
       window.addEventListener('resize', function () {
-        if (window.innerWidth > 880) setMenu(false);
+        if (window.innerWidth > 900) setMenu(false);
       });
       document.addEventListener('keydown', function (event) {
         if (event.key === 'Escape' && navLinks.classList.contains('is-open')) {
@@ -611,6 +577,12 @@
         sections.forEach(function (section) {
           if (section.getBoundingClientRect().top <= marker) current = section;
         });
+        // The last sections can share the same scroll position.
+        if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1) {
+          current = sections.find(function (section) {
+            return location.hash === '#' + section.id && section.getBoundingClientRect().top >= header.offsetHeight - 1;
+          }) || sections[sections.length - 1];
+        }
         sectionLinks.forEach(function (link) {
           const active = !!current && link.getAttribute('href') === '#' + current.id;
           link.classList.toggle('is-active', active);
@@ -619,27 +591,9 @@
         });
       }
 
-      function onScroll() {
-        header.classList.toggle('is-scrolled', window.scrollY > 8);
-        updateActiveSection();
-      }
-
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
-
-      function scrollToTop() {
-        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
-      }
-
-      /* #top anchors must work even after the URL already carries the hash,
-         and the sticky header must not act as the anchor target. */
-      document.querySelectorAll('a[href="#top"]').forEach(function (link) {
-        link.addEventListener('click', function (event) {
-          event.preventDefault();
-          scrollToTop();
-        });
-      });
+      window.addEventListener('hashchange', updateActiveSection);
+      window.addEventListener('scroll', updateActiveSection, { passive: true });
+      updateActiveSection();
 
       document.getElementById('year').textContent = new Date().getFullYear();
     })();
