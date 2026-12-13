@@ -211,7 +211,6 @@
 .logo-tile img { width: 100%; height: 54px; object-fit: contain; mix-blend-mode: multiply; }
 .info-title { font-size: 22px; line-height: 1.2; letter-spacing: -.015em; }
 .info-meta { margin: 6px 0; font-size: 15px; color: var(--ink-soft); }
-.meta-chip { color: var(--muted); padding-left: 6px; white-space: nowrap; }
 .info-date { margin: 0; letter-spacing: .03em; }
 .footer-bottom-inner { border-top: 1px solid var(--ink); padding-block: 22px; font-size: 13px; color: var(--muted); }
 .footer-bottom-inner p { margin: 0; }
