@@ -4,14 +4,14 @@ const profileContext = require("./profile-context");
 const PORT = Number(process.env.PORT || 9000);
 const HOST = "0.0.0.0";
 const DEFAULT_ALLOWED_ORIGINS = [
-  "https://alex036225.github.io",
+  "https://bo-zhao.github.io",
   "http://127.0.0.1:4000",
   "http://localhost:4000"
 ];
 const SCHOLAR_CACHE_TTL_MS = 6 * 60 * 60 * 1000;
 const SCHOLAR_DATA_URLS = [
-  "https://cdn.jsdelivr.net/gh/Alex036225/alex036225.github.io@google-scholar-stats/gs_data.json",
-  "https://raw.githubusercontent.com/Alex036225/alex036225.github.io/google-scholar-stats/gs_data.json"
+  "https://cdn.jsdelivr.net/gh/bo-zhao/bo-zhao.github.io@google-scholar-stats/gs_data.json",
+  "https://raw.githubusercontent.com/bo-zhao/bo-zhao.github.io/google-scholar-stats/gs_data.json"
 ];
 
 let cachedScholarContext;
